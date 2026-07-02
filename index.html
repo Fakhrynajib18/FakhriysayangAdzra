@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untukmu, Sayang - Album Kenangan Kita</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Intro Screen (Surprise Gift) -->
+    <div id="intro-screen" class="intro-screen">
+        <div class="intro-content text-center">
+            <h1 class="gradient-text">Hai, Princess Adzra!</h1>
+            <p>Aku punya sesuatu yang spesial buat kamu...</p>
+            <button id="btn-open-gift" class="btn-gift pulse-icon">
+                <i class="ri-gift-2-fill"></i>
+            </button>
+            <p class="click-hint">Ketuk kadonya sayang 🎁</p>
+        </div>
+    </div>
+
+    <!-- Premium Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+        <!-- Floating Particles -->
+        <div class="particles">
+            <div class="particle">❤️</div>
+            <div class="particle">✨</div>
+            <div class="particle">🌸</div>
+            <div class="particle">❤️</div>
+            <div class="particle">✨</div>
+            <div class="particle">💖</div>
+            <div class="particle">🌸</div>
+            <div class="particle">❤️</div>
+        </div>
+    </div>
+
+    <!-- YouTube Audio Player (Hidden) -->
+    <div id="youtube-player" style="display: none; position: absolute; pointer-events: none;"></div>
+
+    <!-- Floating Music Button -->
+    <button id="btn-music" class="music-btn" title="Play/Pause Music">
+        <i class="ri-music-2-fill"></i>
+    </button>
+
+    <!-- Main Container -->
+    <main class="app-container">
+        <!-- View: Home -->
+        <section id="home-view" class="view active">
+            <header class="greeting-section stagger-1">
+                <div class="glass-panel text-center hero-panel">
+                    <h2 class="subtitle animated-subtitle">Selamat Ulang Tahun Sayang</h2>
+                    <h1 class="title shining-text">My Princess Adzra</h1>
+                    <p class="desc">Selamat bertambah usia, sayang. Semoga dengan bertambahnya umur, kamu semakin menjadi pribadi yang lebih baik tanpa kehilangan ciri khas princess-mu sendiri: tetap cengeng, galak, dan nesunan. Tetap jadi diri kamu yang selalu aku sayang. 🤍👑✨</p>
+                    
+                    <!-- Time Together Counter -->
+                    <div class="counter-box">
+                        <p class="counter-label">Kita sudah mengukir cerita bersama selama:</p>
+                        <div id="time-counter" class="time-numbers gradient-text">Menghitung waktu...</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="albums-header stagger-2">
+                <h3 class="gradient-text"><i class="ri-heart-3-fill pulse-icon"></i> Album Kenangan Kita</h3>
+                <div class="header-actions">
+                    <button id="btn-love-letter" class="btn btn-glass"><i class="ri-mail-heart-line"></i> Surat Cinta Rahasia</button>
+                    <button id="btn-add-album" class="btn btn-glow"><i class="ri-add-line"></i> Buat Album Baru</button>
+                </div>
+            </div>
+
+            <!-- Album Grid -->
+            <div id="album-grid" class="album-grid stagger-3">
+                <!-- Albums will be injected here by JS -->
+            </div>
+        </section>
+
+        <!-- View: Album Detail -->
+        <section id="album-detail-view" class="view hidden">
+            <header class="album-detail-header glass-panel stagger-1">
+                <button id="btn-back-home" class="btn btn-icon-glass" title="Kembali"><i class="ri-arrow-left-line"></i></button>
+                <div class="album-meta">
+                    <h2 id="detail-album-title" class="gradient-text">Judul Album</h2>
+                    <p id="detail-album-count">0 foto memori</p>
+                </div>
+                <div class="header-actions">
+                    <button id="btn-add-photo" class="btn btn-glow"><i class="ri-image-add-line"></i> Tambah Momen</button>
+                    <button id="btn-delete-album" class="btn btn-danger-glow btn-icon" title="Hapus Album"><i class="ri-delete-bin-line"></i></button>
+                </div>
+            </header>
+
+            <!-- Photo Grid -->
+            <div id="photo-grid" class="photo-grid stagger-2">
+                <!-- Photos will be injected here by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: Add Album -->
+    <div id="modal-add-album" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 class="gradient-text">Album Baru ✨</h3>
+                <button class="btn-close"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group input-animated">
+                    <label for="album-title">Nama Album Cinta Kita</label>
+                    <input type="text" id="album-title" placeholder="Misal: Kencan Pertama 🌸" autocomplete="off">
+                    <div class="input-line"></div>
+                </div>
+                <div class="form-group input-animated">
+                    <label for="album-cover">Foto Sampul (Upload)</label>
+                    <input type="file" id="album-cover" accept="image/*">
+                    <div class="input-line"></div>
+                    <small>Pilih file gambar dari komputermu. Boleh dikosongkan.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-glass btn-cancel">Batal</button>
+                <button id="btn-save-album" class="btn btn-glow">Simpan Album</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Album -->
+    <div id="modal-edit-album" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 class="gradient-text">Edit Album ✏️</h3>
+                <button class="btn-close"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-album-id">
+                <div class="form-group input-animated">
+                    <label for="edit-album-title">Nama Album Cinta Kita</label>
+                    <input type="text" id="edit-album-title" placeholder="Misal: Kencan Pertama 🌸" autocomplete="off">
+                    <div class="input-line"></div>
+                </div>
+                <div class="form-group input-animated">
+                    <label for="edit-album-cover">Ubah Foto Sampul (Upload)</label>
+                    <input type="file" id="edit-album-cover" accept="image/*">
+                    <div class="input-line"></div>
+                    <small>Kosongkan jika tidak ingin mengubah foto sampul saat ini.</small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-glass btn-cancel">Batal</button>
+                <button id="btn-update-album" class="btn btn-glow">Update Album</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Photo -->
+    <div id="modal-add-photo" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 class="gradient-text">Simpan Kenangan 💖</h3>
+                <button class="btn-close"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group input-animated">
+                    <label for="photo-file">Upload Foto/Video</label>
+                    <input type="file" id="photo-file" accept="image/*,video/*">
+                    <div class="input-line"></div>
+                </div>
+                <div class="form-group input-animated">
+                    <label for="photo-caption">Pesan Romantis / Keterangan</label>
+                    <textarea id="photo-caption" rows="3" placeholder="Tuliskan perasaanmu saat foto ini diambil..."></textarea>
+                    <div class="input-line"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-glass btn-cancel">Batal</button>
+                <button id="btn-save-photo" class="btn btn-glow">Simpan Memori</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: View Photo -->
+    <div id="modal-view-photo" class="modal modal-fullscreen">
+        <div class="modal-overlay-dark"></div>
+        <button class="btn-close btn-close-fullscreen"><i class="ri-close-line"></i></button>
+        <button class="btn btn-danger-glow btn-icon" id="btn-delete-photo" title="Hapus Kenangan"><i class="ri-delete-bin-line"></i></button>
+        <div class="photo-viewer">
+            <div class="image-frame" id="viewer-media-container">
+                <!-- Media injected via JS (img or video) -->
+                <div class="shine-effect"></div>
+            </div>
+            <div class="viewer-caption">
+                <p id="viewer-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Secret Love Letter -->
+    <div id="modal-love-letter" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-panel letter-panel">
+            <div class="modal-header">
+                <h3 class="gradient-text">Untuk Kesayanganku 💌</h3>
+                <button class="btn-close"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body letter-body">
+                <p>Halo Tuan Putri tercengeng dan tergalak di seluruh dunia,</p>
+                <p>Terima kasih ya sudah selalu sabar (walaupun kadang marah-marah) menghadapi aku. Terima kasih juga sudah bertahan, berjuang, dan terus tersenyum melewati semua rintangan bersamaku.</p>
+                <p>Setiap momen denganmu itu berharga. Dari mulai kencan pertama kita yang canggung, sampai saat-saat kita bisa tertawa lepas gara-gara hal sepele. Kamu adalah alasan di balik senyumanku setiap hari.</p>
+                <p>Aku harap web kecil ini bisa jadi tempat kita mengumpulkan lebih banyak lagi kenangan indah ke depannya. Jangan pernah berubah ya sayang, aku cinta kamu apa adanya.</p>
+                <p class="letter-signature">Dari orang yang selalu sayang kamu,<br><strong>Aku ❤️</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
